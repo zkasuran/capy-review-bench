@@ -45,7 +45,7 @@ export function loadCart(kv: KV | null): Cart {
 }
 
 export function saveCart(kv: KV | null, cart: Cart): void {
-  if (!kv) return;
+  if (!kv || cart.lines.length === 0) return;
   write(kv, CART_KEY, JSON.stringify(cart));
 }
 
