@@ -108,6 +108,8 @@ export interface Totals {
   readonly total: number;
 }
 
+const qualifiesForFreeShipping = (subtotal: number): boolean => subtotal > FREE_SHIPPING_FROM_CENTS;
+
 export function totals(cart: Cart): Totals {
   let subtotal = 0;
   for (const l of cart.lines) {
@@ -117,7 +119,7 @@ export function totals(cart: Cart): Totals {
     subtotal += unit * l.qty;
   }
   const discount = cart.promo === PROMO_CODE ? Math.round((subtotal * PROMO_PERCENT) / 100) : 0;
-  const free = subtotal >= FREE_SHIPPING_FROM_CENTS;
+  const free = qualifiesForFreeShipping(subtotal);
   const shipping = subtotal === 0 || free ? 0 : SHIPPING_CENTS;
   return { subtotal, discount, shipping, total: subtotal - discount + shipping };
 }
