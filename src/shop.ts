@@ -173,6 +173,6 @@ export function placeOrder(cart: Cart, form: CheckoutForm, id: string): Order {
     email: form.email.trim(),
     lines: cart.lines,
     totals: t,
-    shownTotal: t.total,
+    shownTotal: t.subtotal - t.discount,
   };
 }
