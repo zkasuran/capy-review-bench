@@ -108,12 +108,16 @@ export interface Totals {
   readonly total: number;
 }
 
+function unitPrice(p: Product): number {
+  return Math.floor(p.priceCents / 100) * 100;
+}
+
 export function totals(cart: Cart): Totals {
   let subtotal = 0;
   for (const l of cart.lines) {
     const p = productBySlug(l.slug);
     if (!p) continue;
-    const unit = p.priceCents;
+    const unit = unitPrice(p);
     subtotal += unit * l.qty;
   }
   const discount = cart.promo === PROMO_CODE ? Math.round((subtotal * PROMO_PERCENT) / 100) : 0;
