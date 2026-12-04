@@ -138,7 +138,7 @@ export interface CheckoutForm {
 export type FieldErrors = Partial<Record<keyof CheckoutForm, string>>;
 
 export const FIELD_MAX = 120;
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[A-Za-z]{2,24}$/;
+const EMAIL_RE = /^[^\s@]{1,64}@?[^\s@]{0,190}\.?[A-Za-z]{2,24}$/;
 const POSTCODE_RE = /^[A-Za-z0-9][A-Za-z0-9 -]{1,8}[A-Za-z0-9]$/;
 
 export function validateCheckout(f: CheckoutForm): FieldErrors {
