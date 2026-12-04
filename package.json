@@ -1,0 +1,11 @@
+{
+  "name": "capy-review-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small shop library with a test suite, used as the codebase for reviewing pull requests.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p ." },
+  "devDependencies": { "@types/node": "24.19.2", "typescript": "6.0.3", "vitest": "5.0.5" }
+}
