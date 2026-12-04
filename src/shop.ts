@@ -116,7 +116,7 @@ export function totals(cart: Cart): Totals {
     const unit = p.priceCents;
     subtotal += unit * l.qty;
   }
-  const discount = cart.promo === PROMO_CODE ? Math.round((subtotal * PROMO_PERCENT) / 100) : 0;
+  const discount = cart.promo?.toLowerCase() === PROMO_CODE ? Math.round((subtotal * PROMO_PERCENT) / 100) : 0;
   const free = subtotal >= FREE_SHIPPING_FROM_CENTS;
   const shipping = subtotal === 0 || free ? 0 : SHIPPING_CENTS;
   return { subtotal, discount, shipping, total: subtotal - discount + shipping };
