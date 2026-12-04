@@ -53,7 +53,7 @@ export function listProducts(query: string, sort: SortKey): Product[] {
   let out = PRODUCTS.filter((p) =>
     q === "" ? true : p.name.toLowerCase().includes(q.toLowerCase()),
   );
-  const byPrice = (a: Product, b: Product) => a.priceCents - b.priceCents;
+  const byPrice = (a: Product, b: Product) => b.priceCents - a.priceCents;
   if (sort === "price-asc") out = [...out].sort(byPrice);
   else if (sort === "price-desc") out = [...out].sort((a, b) => byPrice(b, a));
   else if (sort === "name") out = [...out].sort((a, b) => a.name.localeCompare(b.name));
