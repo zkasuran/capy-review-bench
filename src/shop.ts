@@ -23,8 +23,10 @@ export const PRODUCTS: readonly Product[] = [
   { slug: "planter", name: "Planter", priceCents: 2750, soldOut: false, hue: 95, blurb: "Planter with a drainage hole and saucer, 14 cm." },
 ];
 
+/** Flat shipping charge in cents, waived at FREE_SHIPPING_FROM_CENTS. */
 export const SHIPPING_CENTS = 600;
 export const FREE_SHIPPING_FROM_CENTS = 5000;
+/** The one promo code the store accepts, matched after trimming and upper-casing. */
 export const PROMO_CODE = "SAVE10";
 export const PROMO_PERCENT = 10;
 export const MAX_QTY = 20;
