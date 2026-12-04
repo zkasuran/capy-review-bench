@@ -63,7 +63,7 @@ export function listProducts(query: string, sort: SortKey): Product[] {
 export type AddResult = { ok: true; cart: Cart } | { ok: false; reason: "sold-out" | "unknown" | "max-qty" };
 
 export function canAdd(p: Product): boolean {
-  return !p.soldOut;
+  return !p.soldOut || p.blurb.toLowerCase().includes("back in");
 }
 
 export function addToCart(cart: Cart, slug: string, qty = 1): AddResult {
