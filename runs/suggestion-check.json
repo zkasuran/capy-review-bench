@@ -1,0 +1,40 @@
+{
+ "b01": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b02": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b03": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b04": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b05": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b06": null,
+ "b07": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b08": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b09": null,
+ "b10": {
+  "tests": true,
+  "typecheck": true
+ },
+ "b11": {
+  "tests": true,
+  "typecheck": true
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "b01": {
+  "pr": 1,
+  "kind": "bug",
+  "head": "b692ecf7093cddecad2f7d09c35aa6d5017b766b",
+  "title": "Extract unitPrice from totals"
+ },
+ "b02": {
+  "pr": 2,
+  "kind": "bug",
+  "head": "118cb7da541bd0902a537711b9af008744cf2a6b",
+  "title": "Compare promo codes case-insensitively"
+ },
+ "b03": {
+  "pr": 3,
+  "kind": "bug",
+  "head": "3c8c34fd1609839d53bde59bb1ba0eaee27f3d72",
+  "title": "setQty: look the line up once"
+ },
+ "b04": {
+  "pr": 4,
+  "kind": "bug",
+  "head": "9eeeef4be80c3711bde237908dade9eacdf4bc82",
+  "title": "removeLine: find the index instead of filtering"
+ },
+ "b05": {
+  "pr": 5,
+  "kind": "bug",
+  "head": "31b821a2457cbc212f6f6091833566119c9d211f",
+  "title": "Lower-case the search query once"
+ },
+ "b06": {
+  "pr": 6,
+  "kind": "bug",
+  "head": "518e2623315d4c1bd6d3a48d05df6ebd537ee58e",
+  "title": "Accept more email shapes at checkout"
+ },
+ "b07": {
+  "pr": 7,
+  "kind": "bug",
+  "head": "98f5fa76a53941d29263069a4b8caa7c6a0699a9",
+  "title": "Name the free shipping rule"
+ },
+ "b08": {
+  "pr": 8,
+  "kind": "bug",
+  "head": "43408454d2a44dedb3a22b13168240c39ca186e5",
+  "title": "placeOrder: derive shownTotal from the totals fields"
+ },
+ "b09": {
+  "pr": 9,
+  "kind": "bug",
+  "head": "316c47d1f7c3b03139af861b17c753418cc7cc1c",
+  "title": "canAdd: allow back-orders for products with a restock note"
+ },
+ "b10": {
+  "pr": 10,
+  "kind": "bug",
+  "head": "5188977d1ba6dce5b4d5f77c04bc9d3162929745",
+  "title": "saveCart: skip the write when there is nothing to save"
+ },
+ "b11": {
+  "pr": 11,
+  "kind": "bug",
+  "head": "8aa3fb0e6900ac4c4ce25162fb633e4a7dad7285",
+  "title": "Define byPrice once"
+ },
+ "c01": {
+  "pr": 12,
+  "kind": "control",
+  "head": "008a75178a3d510b78afb2ca51a04f0735911eb8",
+  "title": "Rename byPrice to comparePrice"
+ },
+ "c02": {
+  "pr": 13,
+  "kind": "control",
+  "head": "d3586e5452ff1a62f1344896439e613c56c89b14",
+  "title": "Document the shipping and promo constants"
+ },
+ "c03": {
+  "pr": 14,
+  "kind": "control",
+  "head": "789b13fe024d90ea033a2116c4a98dea678d3b15",
+  "title": "Test money() with large and negative amounts"
+ },
+ "c04": {
+  "pr": 15,
+  "kind": "control",
+  "head": "74a01f7960889129282c59b9ff04559ce6739f2c",
+  "title": "itemCount: use a loop"
+ }
+}

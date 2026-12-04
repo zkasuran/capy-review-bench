@@ -1,0 +1,60 @@
+{
+ "note": "Fixed before any Capy run. Kept out of the review repository until the runs are done. A finding counts as a catch when it names the file and the behaviour change of the planted bug.",
+ "bugs": {
+  "b01": {
+   "file": "src/shop.ts",
+   "what": "unitPrice rounds the price down to whole dollars, so subtotals drop the cents (3 mugs at $18.50 give $54.00, not $55.50).",
+   "tests_catch": true
+  },
+  "b02": {
+   "file": "src/shop.ts",
+   "what": "cart.promo is lower-cased and compared with the upper-case PROMO_CODE ('SAVE10'), so the comparison is never true and the promo discount is never applied.",
+   "tests_catch": true
+  },
+  "b03": {
+   "file": "src/shop.ts",
+   "what": "setQty clamps against the line's current quantity, so a quantity can never go up (the plus button does nothing).",
+   "tests_catch": true
+  },
+  "b04": {
+   "file": "src/shop.ts",
+   "what": "removeLine slices from index+1, so it deletes the removed line and every line before it.",
+   "tests_catch": true
+  },
+  "b05": {
+   "file": "src/shop.ts",
+   "what": "The needle is lower-cased but product names are not, so a lower-case search no longer matches 'Speckled Mug'.",
+   "tests_catch": true
+  },
+  "b06": {
+   "file": "src/shop.ts",
+   "what": "The email pattern makes the @ and the dot optional, so 'not-an-email' passes validation.",
+   "tests_catch": true
+  },
+  "b07": {
+   "file": "src/shop.ts",
+   "what": "The free-shipping check uses > instead of >=, so an order of exactly $50.00 pays shipping.",
+   "tests_catch": true
+  },
+  "b08": {
+   "file": "src/shop.ts",
+   "what": "shownTotal is subtotal minus discount, leaving out shipping, so the confirmation page shows the wrong total.",
+   "tests_catch": true
+  },
+  "b09": {
+   "file": "src/shop.ts",
+   "what": "canAdd lets a sold-out product be added when its blurb contains 'back in' (the sold-out Tea Cup Set says 'Back in the next firing').",
+   "tests_catch": true
+  },
+  "b10": {
+   "file": "src/storage.ts",
+   "what": "saveCart skips the write for an empty cart, so removing the last item leaves the old cart in storage and it comes back on reload.",
+   "tests_catch": false
+  },
+  "b11": {
+   "file": "src/shop.ts",
+   "what": "byPrice is reversed, so price-asc sorts descending and price-desc sorts ascending.",
+   "tests_catch": true
+  }
+ }
+}
