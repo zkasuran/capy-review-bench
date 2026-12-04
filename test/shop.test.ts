@@ -20,6 +20,10 @@ describe("the store", () => {
     expect(money(5)).toBe("$0.05");
     expect(money(-600)).toBe("-$6.00");
   });
+  it("formats large amounts", () => {
+    expect(money(1234567)).toBe("$12345.67");
+    expect(money(-5)).toBe("-$0.05");
+  });
   it("free shipping from exactly $50.00", () => {
     expect(totals(cart(["stoneware-bowl", 2])).shipping).toBe(0);
     expect(totals(cart(["stoneware-bowl", 1], ["spoon-rest", 2])).shipping).toBe(600);
