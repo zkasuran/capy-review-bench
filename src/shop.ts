@@ -50,8 +50,9 @@ export type SortKey = "featured" | "price-asc" | "price-desc" | "name";
 
 export function listProducts(query: string, sort: SortKey): Product[] {
   const q = query.trim().slice(0, 64);
+  const needle = q.toLowerCase();
   let out = PRODUCTS.filter((p) =>
-    q === "" ? true : p.name.toLowerCase().includes(q.toLowerCase()),
+    needle === "" ? true : p.name.includes(needle),
   );
   const byPrice = (a: Product, b: Product) => a.priceCents - b.priceCents;
   if (sort === "price-asc") out = [...out].sort(byPrice);
