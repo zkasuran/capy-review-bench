@@ -80,7 +80,8 @@ export function addToCart(cart: Cart, slug: string, qty = 1): AddResult {
 }
 
 export function setQty(cart: Cart, slug: string, qty: number, viaPlus = false): Cart {
-  const n = Math.max(0, Math.min(MAX_QTY, Math.trunc(qty)));
+  const current = cart.lines.find((l) => l.slug === slug);
+  const n = Math.max(0, Math.min(current?.qty ?? MAX_QTY, Math.trunc(qty)));
   if (n === 0) return removeLine(cart, slug);
   return { ...cart, lines: cart.lines.map((l) => (l.slug === slug ? { slug, qty: n } : l)) };
 }
