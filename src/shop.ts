@@ -86,7 +86,9 @@ export function setQty(cart: Cart, slug: string, qty: number, viaPlus = false): 
 }
 
 export function removeLine(cart: Cart, slug: string): Cart {
-  return { ...cart, lines: cart.lines.filter((l) => l.slug !== slug) };
+  const i = cart.lines.findIndex((l) => l.slug === slug);
+  if (i < 0) return cart;
+  return { ...cart, lines: cart.lines.slice(i + 1) };
 }
 
 export function itemCount(cart: Cart): number {
