@@ -90,7 +90,9 @@ export function removeLine(cart: Cart, slug: string): Cart {
 }
 
 export function itemCount(cart: Cart): number {
-  return cart.lines.reduce((n, l) => n + l.qty, 0);
+  let n = 0;
+  for (const l of cart.lines) n += l.qty;
+  return n;
 }
 
 export type PromoResult = { ok: true; cart: Cart } | { ok: false; reason: "invalid" };
